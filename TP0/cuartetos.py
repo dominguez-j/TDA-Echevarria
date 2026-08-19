@@ -1,8 +1,9 @@
 import time
 
 def es_primo(n, primos):
+    limite = n ** 0.5
     for p in primos:
-        if p > n ** 0.5:
+        if p > limite:
             break
         if n % p == 0:
             return False
