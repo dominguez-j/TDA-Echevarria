@@ -3,15 +3,27 @@
 Indicar,  utilizando  el  Teorema  Maestro,  la  complejidad  de  cada  una  de  las  siguientes 
 ecuaciones de recurrencia: 
 
-- A(n) = 2A(n/4) + √n  
-- B(n) = 2B(n/4) + n  
-- C(n) = 2C(n/4) + n² 
-- D(n) = 3D(n/3) + √n  
-- E(n) = 3E(n/3) + n  
-- F(n) = 3F(n/3) + n² 
-- G(n) = 4G(n/2) + √n  
-- H(n) = 4H(n/2) + n  
-- I(n) = 4I(n/2) + n² 
+- $A(n) = 2A(n/4) + √n$  
+- $B(n) = 2B(n/4) + n$  
+- $C(n) = 2C(n/4) + n²$ 
+- $D(n) = 3D(n/3) + √n$  
+- $E(n) = 3E(n/3) + n$  
+- $F(n) = 3F(n/3) + n²$ 
+- $G(n) = 4G(n/2) + √n$  
+- $H(n) = 4H(n/2) + n$  
+- $I(n) = 4I(n/2) + n²$ 
+
+Respuestas:
+
+- $A(n) = O(\sqrt n\log(n))$
+- $B(n) = O(n)$
+- $C(n) = O(n²)$
+- $D(n) = O(n^{\log_3(3)}) = O(n)$
+- $E(n) = O(n\log(n))$
+- $F(n) = O(n²)$
+- $G(n) = O(n^{\log_2(4)}) = O(n²)$
+- $H(n) = O(n^{\log_2(4)}) = O(n²)$
+- $I(n) = O(n²\log(n))$
 
 ### 2 - Arreglo ordenado o desordenado
 
@@ -56,12 +68,29 @@ duplicados).  Implementar  una  función  que  encuentre  dicho  número  utiliz
 conquista. Indicar y justificar la complejidad del algoritmo, utilizando el Teorema Maestro.
 
 ```python
-
+def _duplicado_dyc(arreglo, izq, der):
+    if izq >= der:
+        return None
+    
+    mid = (izq + der) // 2
+    
+    if arreglo[mid] == arreglo[mid +1]:
+        return arreglo[mid]
+    
+    izq_ = _duplicado_dyc(arreglo, izq, mid)
+    
+    if izq_ != None:
+        return izq_
+    
+    return _duplicado_dyc(arreglo, mid +1, der)
+        
+def duplicado(arreglo):
+    return _duplicado_dyc(arreglo, 0, len(arreglo) -1)
 ```
 
-Ecuacion de recurrencia:
+Ecuacion de recurrencia: $T(n) = 2T(n/2) + O(1)$
 
-Complejidad:
+Complejidad: $O(n^{\log_b(a)}) = O(n)$.
 
 ### 4 - Arreglo de unos y ceros
 
@@ -82,8 +111,24 @@ Ejemplos:
 [1, 1, 1, 1, 1] → -1
 
 ```python
+def _ceros_y_unos_dyc(arreglo, izq, der):
+    if izq >= der:
+        return -1 if der else 0
+    
+    mid = (izq + der) //2
+    
+    if arreglo[mid] and arreglo[mid +1]:
+        return _ceros_y_unos_dyc(arreglo, mid +1, der)
+    elif not arreglo[mid] and not arreglo[mid +1]:
+        return _ceros_y_unos_dyc(arreglo, izq, mid)
+    
+    return mid +1
 
+def ceros_y_unos(arreglo):
+    return _ceros_y_unos_dyc(arreglo, 0, len(arreglo) -1)
 ```
+
+
 
 ### 5 - Parte entera de la Raíz Cuadrada
 
