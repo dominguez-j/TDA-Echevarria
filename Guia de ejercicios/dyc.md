@@ -137,7 +137,23 @@ raíz  cuadrada  de  un  número  n,  en  tiempo  $O(log  log  n)$.  Por  ejempl
 devolver 3, y para n=25 debe devolver 5.
 
 ```python
-
+def _raiz_cuadrada_dyc(num, izq, der):
+    if izq >= der:
+        return -1
+    
+    mid = (izq + der) // 2
+    
+    cuadrado = mid**2
+    if cuadrado <= num and (mid +1)**2 > num:
+        return mid
+    elif cuadrado > num:
+        return _raiz_cuadrada_dyc(num, izq, mid)
+    
+    return _raiz_cuadrada_dyc(num, mid +1, der)
+    
+def raiz_cuadrada(num):
+    if num == 1: return 1
+    return _raiz_cuadrada_dyc(num, 0, num)
 ```
 
 Ecuacion de recurrencia:
