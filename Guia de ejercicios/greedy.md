@@ -6,6 +6,23 @@ algoritmo  que  le  permita  a  los  hermanos  decidir  qué  objetos  darle  a 
 maximizar las ganancias
 
 ```python
+def _mochila_greedy(objetos_ord, capacidad):
+    mochila = []
+    espacio = capacidad
+    
+    for peso, valor in objetos_ord:
+        if espacio - peso >= 0:
+            espacio -= peso
+            mochila.append((peso, valor))
+        
+        if not espacio:
+            break
+    
+    return mochila            
+    
+def mochila(objetos, capacidad):
+    objetos_ord = sorted(objetos, key=lambda x: x[1] / x[0], reverse=True)
+    return _mochila_greedy(objetos_ord, capacidad)
 ```
 
 ### 2 - Envíos 2 - Volumen 
@@ -17,6 +34,25 @@ volumen. Diseñar un algoritmo que permita a los hermanos decidir cuáles jarron
 para maximizar la ganancia.
 
 ```python
+def _volumen_greedy(jarras_ord, volumen, peso):
+    contenedor = []
+    volumen_restante = volumen
+    peso_restante = peso
+    
+    for peso, volumen in jarras_ord:
+        if peso_restante - peso >= 0 and volumen_restante - volumen >= 0:
+            volumen_restante -= volumen
+            peso_restante -= peso
+            contenedor.append((peso, volumen))
+        
+        if not volumen_restante or not peso_restante:
+            break
+    
+    return contenedor            
+    
+def volumen(jarras, volumen, peso):
+    jarras_ord = sorted(jarras, key=lambda x: x[1]/volumen + x[0]/ peso, reverse=True)
+    return _volumen_greedy(jarras_ord, volumen, peso)
 ```
 
 ### 3 - Envíos 3 - Mochila con volumen 
