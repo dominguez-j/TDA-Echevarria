@@ -98,9 +98,9 @@ Se tiene un arreglo tal que [1,1,1,...,0,0,...] (es decir, unos seguidos de cero
 
 Se pide: 
 
-1.  Una función de orden $O(log log n)$ que encuentre el índice del primer 0. Si no hay ningún 0 (solo hay unos), debe devolver -1. 
+1.  Una función de orden $O(log n)$ que encuentre el índice del primer 0. Si no hay ningún 0 (solo hay unos), debe devolver -1. 
 
-2.  Demostrar con el Teorema Maestro que la función es, en efecto, $O(log log n)$.
+2.  Demostrar con el Teorema Maestro que la función es, en efecto, $O(log n)$.
 
 Ejemplos: 
 
@@ -128,12 +128,10 @@ def ceros_y_unos(arreglo):
     return _ceros_y_unos_dyc(arreglo, 0, len(arreglo) -1)
 ```
 
-
-
 ### 5 - Parte entera de la Raíz Cuadrada
 
 Implementar un algoritmo que, por división y conquista, permita obtener la parte entera de la 
-raíz  cuadrada  de  un  número  n,  en  tiempo  $O(log  log  n)$.  Por  ejemplo,  para  n=10  debe 
+raíz  cuadrada  de  un  número  n,  en  tiempo  $O(log  n)$.  Por  ejemplo,  para  n=10  debe 
 devolver 3, y para n=25 debe devolver 5.
 
 ```python
@@ -156,17 +154,13 @@ def raiz_cuadrada(num):
     return _raiz_cuadrada_dyc(num, 0, num)
 ```
 
-Ecuacion de recurrencia:
-
-Complejidad:
-
 ### 6 - Encontrar el Pico
 
 Se tiene un arreglo de n>=3 elementos en forma de pico, esto es: estrictamente creciente 
 hasta  una  determinada  posición  p,  y  estrictamente  decreciente  a  partir  de  ella  (con 
 0<p<n-1). Por ejemplo, en el arreglo [1,2,3,1,0,-2] la posición del pico es p=2. Se pide: 
 
-1. Implementar  un  algoritmo  de  división  y  conquista  de  orden  O(log  log  n)  que 
+1. Implementar  un  algoritmo  de  división  y  conquista  de  orden  O(log  n)  que 
 encuentre la posición p del pico: 
 
     func PosicionPico(v []int, ini, fin int) int
@@ -177,12 +171,27 @@ encuentre la posición p del pico:
 2. Justificar el orden del algoritmo mediante el Teorema Maestro
 
 ```python
+def _posicion_pico_dyc(arreglo, izq, der):
+    if izq >= der:
+        return -1
+    
+    mid = (izq + der) // 2
+    
+    if arreglo[mid -1] < arreglo[mid] > arreglo[mid +1]:
+        return mid
+    elif arreglo[mid -1] > arreglo[mid]:
+        return _posicion_pico_dyc(arreglo, izq, mid -1)
+    
+    return _posicion_pico_dyc(arreglo, mid +1, der)
 
+def posicion_pico(arreglo):
+    if len(arreglo) < 3: return -1
+    return _posicion_pico_dyc(arreglo, 0, len(arreglo) -1)
 ```
 
-Ecuacion de recurrencia:
+Ecuacion de recurrencia: $T(n) = T(n/2) + O(1)$
 
-Complejidad:
+Complejidad: $O(\log(n))$
 
 ### 7 - MergeSort Modificado
 
