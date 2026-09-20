@@ -93,19 +93,24 @@ posible.
 ```python
 def _repartidores_greedy(objetos_ord, peso_max):
     repartidores = []
-    repartidor = []
-    espacio = peso_max
     for peso in objetos_ord:
-        if espacio - peso >= 0:
-            espacio -= peso
-            repartidor.append(peso)
+        asignado = False
+
+        for rep in repartidores:
+            if rep["p_disp"] >= peso: 
+                rep["p_disp"] -= peso
+                rep.append(peso)
+                asignado = True
         
-        if not espacio:
-            repartidores.append(repartidor)
-            repartidor = []
-            espacio = peso_max
+        if not asignado:
+            repartidores.append(
+                {
+                    "items": [peso],
+                    "p_disp": peso_max - peso,
+                }
+            )
     
-    return repartidores            
+    return [rep["items"] for rep in repartidores]           
     
 def repartidores(objetos, peso_max):
     objetos_ord = sorted(objetos, reverse=True)
@@ -122,25 +127,34 @@ cuenta el peso y el volumen de cada ítem para minimizar la cantidad de repartid
 ```python
 def _repartidores_greedy(objetos_ord, peso_max, vol_max):
     repartidores = []
-    repartidor = []
-    espacio = peso_max
-    volumen = vol_max
+
     for peso, vol in objetos_ord:
-        if espacio - peso >= 0 and volumen - vol >= 0:
-            espacio -= peso
-            volumen -= vol
-            repartidor.append((peso, vol))
+        asignado = False
         
-        if not espacio:
-            repartidores.append(repartidor)
-            repartidor = []
-            espacio = peso_max
-            volumen = vol_max
-    
-    return repartidores            
-    
+        for rep in repartidores:
+            if peso <= rep["p_disp"] and vol <= rep["v_disp"]:
+                rep["items"].append((peso, vol))
+                rep["p_disp"] -= peso
+                rep["v_disp"] -= vol
+                asignado = True
+                break
+
+        if not asignado:
+            repartidores.append(
+                {
+                    "items": [(peso, vol)],
+                    "p_disp": peso_max - peso,
+                    "v_disp": vol_max - vol,
+                }
+            )
+
+    return [rep["items"] for rep in repartidores]
+
+
 def repartidores(objetos, peso_max, vol_max):
-    objetos_ord = sorted(objetos, key=lambda x: x[0]/peso_max + x[1]/vol_max,  reverse=True)
+    objetos_ord = sorted(
+        objetos, key=lambda x: (x[0] / peso_max) + (x[1] / vol_max), reverse=True
+    )
     return _repartidores_greedy(objetos_ord, peso_max, vol_max)
 ```
 
@@ -154,6 +168,18 @@ charla. Diseñar un algoritmo que le permita a Carla organizar su agenda para as
 mayor cantidad de charlas posible.
 
 ```python
+def agenda_greedy(charlas_ord):
+    charlas = []
+    ultimo_fin = float("-inf")
+    for inicio_charla, fin_charla in charlas_ord:
+            if inicio_charla >= ultimo_fin:
+                charlas.append((inicio_charla, fin_charla))
+                ultimo_fin = fin_charla
+    return charlas
+
+def agenda(charlas):
+    charlas_ord = sorted(charlas, key=lambda x: x[1], reverse=False)
+    return agenda_greedy(charlas_ord)
 ```
 
 ### 7 - Convención 2 - Charlas con puntaje
