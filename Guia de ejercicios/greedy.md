@@ -63,6 +63,23 @@ algoritmo para que los hermanos puedan asignar los objetos a enviar teniendo en 
 peso, volumen y valor (que pueden ser todos distintos).
 
 ```python
+def _mochila_greedy(objetos_ord, capacidad, volumen):
+    mochila = []
+    espacio = capacidad
+    
+    for peso, valor, vol in objetos_ord:
+        if espacio - peso >= 0 and vol <= volumen:
+            espacio -= peso
+            mochila.append((peso, valor, vol))
+        
+        if not espacio:
+            break
+    
+    return mochila            
+    
+def mochila_volumen(objetos, capacidad, volumen):
+    objetos_ord = sorted(objetos, key=lambda x: x[1] / x[0], reverse=True)
+    return _mochila_greedy(objetos_ord, capacidad, volumen)
 ```
 
 ### 4 - Envíos 4 - Múltiples repartidores
@@ -74,6 +91,25 @@ items.  Diseñar  un  algoritmo  que  divida  los  ítems  en  la  mínima  cant
 posible.
 
 ```python
+def _repartidores_greedy(objetos_ord, peso_max):
+    repartidores = []
+    repartidor = []
+    espacio = peso_max
+    for peso in objetos_ord:
+        if espacio - peso >= 0:
+            espacio -= peso
+            repartidor.append(peso)
+        
+        if not espacio:
+            repartidores.append(repartidor)
+            repartidor = []
+            espacio = peso_max
+    
+    return repartidores            
+    
+def repartidores(objetos, peso_max):
+    objetos_ord = sorted(objetos, reverse=True)
+    return _repartidores_greedy(objetos_ord, peso_max)
 ```
 
 ### 5 - Envíos 5 - Multivolumen
@@ -84,6 +120,28 @@ Modificar  el  algoritmo  para  que  realice  la  división  de  ítems  en  rep
 cuenta el peso y el volumen de cada ítem para minimizar la cantidad de repartidores.
 
 ```python
+def _repartidores_greedy(objetos_ord, peso_max, vol_max):
+    repartidores = []
+    repartidor = []
+    espacio = peso_max
+    volumen = vol_max
+    for peso, vol in objetos_ord:
+        if espacio - peso >= 0 and volumen - vol >= 0:
+            espacio -= peso
+            volumen -= vol
+            repartidor.append((peso, vol))
+        
+        if not espacio:
+            repartidores.append(repartidor)
+            repartidor = []
+            espacio = peso_max
+            volumen = vol_max
+    
+    return repartidores            
+    
+def repartidores(objetos, peso_max, vol_max):
+    objetos_ord = sorted(objetos, key=lambda x: x[0]/peso_max + x[1]/vol_max,  reverse=True)
+    return _repartidores_greedy(objetos_ord, peso_max, vol_max)
 ```
 
 ### 6 - Convención 1 - Charlas 
