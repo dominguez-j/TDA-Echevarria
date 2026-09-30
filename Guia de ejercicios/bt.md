@@ -7,6 +7,31 @@ Ejemplo:
 - El algoritmo podría devolver [[1, 4], [2, 3], [3, 2], [4, 1]] (no importa el orden).
 
 ```python
+def es_compatible(parcial, s, num):
+    if sum(parcial) + num <= s:
+        return True
+    return False
+
+def suma_dados_bt(n, s, parcial, solucion, dado):
+    if dado == n:
+        if len(parcial) == n and sum(parcial) == s:
+            solucion.add(tuple(parcial))
+        return
+    
+    if sum(parcial) == s:
+        return
+        
+    for j in range(1, 7):
+        if es_compatible(parcial, s, j):
+            parcial.append(j)
+            suma_dados_bt(n, s, parcial, solucion, dado +1)
+            parcial.pop()
+    suma_dados_bt(n, s, parcial, solucion, dado +1)
+    
+def suma_dados(n, s):
+    solucion = set()
+    suma_dados_bt(n, s, [], solucion, 0)
+    return solucion
 ```
 
 ### 2 - Maximizar sumatoria a N
