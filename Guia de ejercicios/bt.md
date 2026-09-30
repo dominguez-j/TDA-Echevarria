@@ -50,6 +50,32 @@ Ejemplo con suma directa no existente por lo que se busca maximizar la suma:
 utilizando los elementos del conjunto L).
 
 ```python
+def es_compatible(n, parcial, num):
+    if sum(parcial) + num <= n:
+        return True
+    return False
+
+def sumatoria_n_bt(L, n, parcial, solucion, idx):
+    if sum(parcial) == n:
+        solucion[:] = parcial
+        return
+    
+    if idx == len(L):
+        if sum(solucion) < sum(parcial):
+            solucion = parcial
+        return
+    
+    if es_compatible(n, parcial, L[idx]):
+        parcial.append(L[idx])
+        sumatoria_n_bt(L, n, parcial, solucion, idx +1)
+        parcial.pop()
+        
+    sumatoria_n_bt(L, n, parcial, solucion, idx +1)
+    
+def sumatoria_n(L, n):
+    solucion = []
+    sumatoria_n_bt(L, n, [], solucion, 0)
+    return solucion
 ```
 
 ### 3 - N Reinas 
