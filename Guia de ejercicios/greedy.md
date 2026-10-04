@@ -220,11 +220,32 @@ Armando,  el  arquitecto,  fue  contratado  por  la  ciudad  para  diseñar  un 
 internacional  con  una  capacidad  inigualable  para  mover  pasajeros.  Ya  tiene diseñado el 
 plan  de  piso  de  la  terminal  A,  que  tiene  forma  de  un  largo pasillo recto con puertas de 
 abordaje de un lado y locales de Duty Free del otro. Quiere colocar puestos para el personal 
-de  seguridad  en  algunas  de  las  puertas,  de  tal  modo  que  ninguna  puerta  quede  a una distancia mayor de d metros de algún puesto de seguridad. Diseñar un algoritmo que, dado 
+de  seguridad  en  algunas  de  las  puertas,  de  tal  modo  que  ninguna  puerta  quede  a una 
+distancia mayor de d metros de algún puesto de seguridad. Diseñar un algoritmo que, dado 
 un arreglo con la ubicación de cada puerta (representada en metros desde el inicio de la 
 terminal), le permita a Armando asignar la menor cantidad de puestos de seguridad posible. 
 
 ```python
+def cobertura_greedy(puertas_ord, d):
+
+    seguridad = list()
+    puertas = list()
+
+    for p in puertas_ord:
+        if len(puertas) == 0:
+            puertas.append(p)
+
+        if abs(puertas[0] - p) <= d and abs(puertas[-1] - p) <= d:
+            puertas.append(p)
+        else:
+            seguridad.append(puertas.copy())
+            puertas.clear()
+    return len(seguridad)
+
+def cobertura(puertas, d):
+    puertas_ord = sorted(puertas, reverse=False)
+
+    return cobertura_greedy(puertas_ord, d)
 ```
 
 ### 11- Arquitecto 2 - Cobertura de puertas (cont.)
