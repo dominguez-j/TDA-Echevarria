@@ -9,7 +9,7 @@ def escribir_mochila(nombre_archivo: str, solucion: list[Elemento]) -> None:
 
     arch.write(f"Peso total: {peso_total}\n")
     arch.write(f"Valor total: {valor_total}\n")
-    arch.write("Elementos (peso, valor):\n")
+    arch.write("Elementos (valor, peso):\n")
 
     for valor, peso in solucion:
         arch.write(f"{peso},{valor}\n")

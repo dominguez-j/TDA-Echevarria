@@ -1,0 +1,8 @@
+Peso total: 3719
+Valor total: 39
+Elementos (valor, peso):
+15,1644
+1,589
+5,190
+5,1062
+13,234

@@ -1,6 +1,6 @@
 Peso total: 482
 Valor total: 4536
-Elementos (peso, valor):
+Elementos (valor, peso):
 208,20
 469,30
 735,129
