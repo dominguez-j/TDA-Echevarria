@@ -87,6 +87,34 @@ ninguna.
 - Puede avanzar cualquier número de casillas libres en una sola jugada.
 
 ```python
+def es_compatible(n, sol_parcial, i ,j):
+    for (v, w) in sol_parcial:
+        if v == i or w == j:
+            return False
+
+        if abs(v - i) == abs(w - j):
+            return False
+
+    return True
+
+def n_reinas_bt(n, solucion, sol_parcial, j):
+    if len(sol_parcial) == n:
+        solucion.append(list(sol_parcial))
+        return
+
+    for i in range(0, n):
+        if es_compatible(n, sol_parcial, i, j):
+            sol_parcial.append((i, j))
+            n_reinas_bt(n, solucion, sol_parcial, j+1)
+            sol_parcial.pop()
+
+def n_reinas(n):
+    if n < 4:
+        return []
+
+    solucion = []
+    n_reinas_bt(n, solucion, [], 0)
+    return solucion
 ```
 
 ### 4 - Sudoku 
@@ -97,6 +125,55 @@ números del 1 al 9, dadas las condiciones del Sudoku (si es posible). Las condi
 - Cada subgrupo de 3 x 3 no puede repetir número. 
 
 ```python
+def es_compatible(sol_parcial, i, j, n):
+    fila_inicio = (i // 3) * 3
+    col_inicio = (j // 3) * 3
+
+    for f in range(fila_inicio, fila_inicio + 3):
+        for c in range(col_inicio, col_inicio + 3):
+            if (f, c) != (i, j) and sol_parcial[f][c] == n:
+                            return False
+
+    for k in range(0, len(sol_parcial)):
+        if k != j and sol_parcial[i][k] == n:
+            return False
+        if k != i and sol_parcial[k][j] == n:
+            return False
+    return True
+        
+
+def sudoku_bt(solucion, sol_parcial, i, j):
+
+    if i == len(sol_parcial):
+        solucion.append([row[:] for row in sol_parcial])
+        return
+
+    if j == len(sol_parcial):
+        sudoku_bt(solucion, sol_parcial, i + 1, 0)
+        return
+
+    if sol_parcial[i][j] != 0:
+        sudoku_bt(solucion, sol_parcial, i, j + 1)
+        return
+
+    for n in range(1, 10):
+        if es_compatible(sol_parcial, i, j, n):
+            sol_parcial[i][j] = n
+            sudoku_bt(solucion, sol_parcial, i, j + 1)
+            sol_parcial[i][j] = 0
+
+def sudoku(matriz):
+    if len(matriz) % 3 != 0:
+        return 
+    if len(matriz[0]) % 3 != 0:
+        return
+    if len(matriz) != len(matriz[0]):
+        return
+
+    solucion = []
+    sol_parcial = [row[:] for row in matriz]
+    sudoku_bt(solucion, sol_parcial, 0, 0)
+    return solucion 
 ```
 
 ### 5 - Knight Tour 

@@ -217,7 +217,7 @@ de Strassen? Justificar.
 
 ### 9 - Encontrar el elemento
 
-Implementar una función (que utilice división y conquista) de orden O(n log log n) que, dado 
+Implementar una función (que utilice división y conquista) de orden O(n log n) que, dado 
 un arreglo de n números enteros, devuelva true o false según si existe algún elemento 
 que aparezca más de la mitad de las veces. Justificar el orden de la solución. Ejemplos: 
 
